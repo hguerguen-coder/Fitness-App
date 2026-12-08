@@ -549,7 +549,7 @@ const ACT={
  setok:v=>{const[key,i]=v.split('|');setVal(key,+i,'ok',!(sess().log[key]?.[+i]?.ok));render()},
  wadd:()=>{const kg=num($('#wIn').value);if(kg<30||kg>250){toast('Bitte Gewicht in kg eingeben');return}const l=D.weights.list,t=today(),e=l.find(x=>x.d===t);if(e)e.kg=kg;else l.push({d:t,kg});l.sort((a,b)=>a.d<b.d?-1:1);save('weights');toast('Gewicht gespeichert');render()},
  wdel:v=>{D.weights.list=D.weights.list.filter(x=>x.d!==v);save('weights');render()},
- copy:async()=>{const t=$('#bk');t.value=JSON.stringify({v:1,settings:D.settings,foods:D.foods,weights:D.weights,training:D.training,days:Object.fromEntries(Object.entries(days))});try{await navigator.clipboard.writeText(t.value);toast('Sicherung kopiert')}catch(e){t.select();toast('Text markiert, jetzt kopieren')}},
+ copy:async()=>{const t=$('#bk');t.value=JSON.stringify({v:1,settings:D.settings,foods:D.foods,weights:D.weights,training:D.training,days:(()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(LSP+'d-'))o[k.slice(LSP.length+2)]=JSON.parse(localStorage.getItem(k))}}catch(e){}return Object.assign(o,days)})()});try{await navigator.clipboard.writeText(t.value);toast('Sicherung kopiert')}catch(e){t.select();toast('Text markiert, jetzt kopieren')}},
  imp:()=>{let o;try{o=JSON.parse($('#bk').value)}catch(e){toast('Das ist keine gültige Sicherung');return}if(!o||o.v!==1){toast('Das ist keine gültige Sicherung');return}
   if(!impArm){impArm=true;render();return}impArm=false;
   ['settings','foods','weights','training'].forEach(n=>{if(o[n]){D[n]=n==='settings'?Object.assign({},DEF,o[n]):o[n];save(n)}});
