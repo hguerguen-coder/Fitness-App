@@ -485,16 +485,23 @@ async function openScanner(){scanDone=false;
  }catch(err){stopCam();msg('Kamera nicht verfügbar. Erlaube den Kamerazugriff in den Browser-Einstellungen, oder lade ein Foto hoch.')}}
 const OFF='https://world.openfoodfacts.org';
 const offFood=(p,code)=>{const n=p.nutriments||{};const kj=n['energy-kj_100g']??n['energy_100g'];const kcal=n['energy-kcal_100g']??n['energy-kcal']??(kj!=null?kj/4.184:undefined);if(kcal==null||isNaN(+kcal))return null;
- return{id:'c:'+code,name:String(p.product_name||p.product_name_de||p.product_name_fr||'Produkt '+code).slice(0,80),brand:String(p.brands||'').split(',')[0].slice(0,40),code:String(code),kcal:r1(+kcal),p:r1(+n.proteins_100g||0),c:r1(+n.carbohydrates_100g||0),f:r1(+n.fat_100g||0),s:r1(+n.sugars_100g||0),fb:r1(+n.fiber_100g||0),pc:0,src:'off'}};
-async function offLookup(code){const r=await fetch(`${OFF}/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_de,product_name_fr,brands,nutriments`);if(!r.ok)return{miss:true};const j=await r.json();if(j.status!==1||!j.product)return{miss:true};return{food:offFood(j.product,code),p:j.product}}
+ return{id:'c:'+code,name:String(p.product_name||p.product_name_de||p.product_name_fr||'Produkt '+code).slice(0,80),brand:String(Array.isArray(p.brands)?p.brands[0]||'':p.brands||'').split(',')[0].replace(/^[a-z]{2}:/,'').slice(0,40),code:String(code),kcal:r1(+kcal),p:r1(+n.proteins_100g||0),c:r1(+n.carbohydrates_100g||0),f:r1(+n.fat_100g||0),s:r1(+n.sugars_100g||0),fb:r1(+n.fiber_100g||0),pc:0,src:'off'}};
+async function offLookup(code){const u=`${OFF}/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_de,product_name_fr,brands,nutriments`;
+ for(let i=0;i<3;i++){let r;try{r=await fetch(u)}catch(e){r=null}
+  if(r&&r.status===404)return{miss:true};
+  if(r&&r.ok){let j;try{j=await r.json()}catch(e){j=null}if(j){if(j.status!==1||!j.product)return{miss:true};return{food:offFood(j.product,code),p:j.product}}}
+  await new Promise(x=>setTimeout(x,1200*(i+1)))}
+ return{busy:true}}
 async function lookup(code){stopCam();scanDone=true;code=String(code).replace(/\D/g,'');if(!code)return;const f=allFoods().find(x=>x.code===code);if(f){amtSheet(f.id);return}
  openSheet('<h2>Produkt wird gesucht …</h2><p class="mute">Frage Open Food Facts ab.</p>');
  try{const r=await offLookup(code);if(r.food){D.foods.items[r.food.id]=r.food;save('foods');toast('Gefunden: '+r.food.name);amtSheet(r.food.id);return}
+  if(r.busy){openSheet(`<h2>Open Food Facts antwortet nicht</h2><p class="mute">Die Datenbank ist gerade überlastet, das passiert dort ab und zu. Versuch es in ein paar Minuten nochmal, oder trag das Produkt jetzt selbst ein.</p><div class="wrow"><button data-act="retry" data-v="${code}">Nochmal versuchen</button><button class="pri" data-act="newcode" data-v="${code}">Selbst eintragen</button></div>`);return}
   foodSheet(code);if(r.p){const P=r.p,nu=P.nutriments||{},set=(id,v)=>{const e=$('#'+id);if(e&&v!=null&&v!=='')e.value=String(v).replace('.',',')};set('fn',P.product_name||P.product_name_de||P.product_name_fr);set('fb',String(P.brands||'').split(',')[0]);set('fp',nu.proteins_100g);set('fcar',nu.carbohydrates_100g);set('ff',nu.fat_100g);set('fsu',nu.sugars_100g);set('ffi',nu.fiber_100g);toast('Produkt gefunden, aber Nährwerte fehlen teilweise')}}
  catch(e){toast('Keine Verbindung, bitte Werte eintragen');foodSheet(code)}}
 async function offSearch(){const t=q.trim();const el=$('#offRes');if(!t||!el)return;el.innerHTML='<p class="mute sm">Suche bei Open Food Facts …</p>';
- try{const r=await fetch(`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(t)}&countries_tags_en=switzerland&search_simple=1&action=process&json=1&page_size=25&fields=code,product_name,product_name_de,product_name_fr,brands,nutriments`);const j=await r.json();
-  const list=(j.products||[]).map(p=>offFood(p,p.code)).filter(Boolean);offCache={};list.forEach(f=>offCache[f.id]=f);
+ try{let arr=null;try{const r=await fetch(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(t)}&page_size=30&fields=code,product_name,product_name_de,product_name_fr,brands,nutriments`);if(r.ok)arr=(await r.json()).hits}catch(e){}
+  if(!arr){const r=await fetch(`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(t)}&search_simple=1&action=process&json=1&page_size=25&fields=code,product_name,product_name_de,product_name_fr,brands,nutriments`);arr=(await r.json()).products}
+  const list=(arr||[]).map(p=>offFood(p,p.code)).filter(Boolean);offCache={};list.forEach(f=>offCache[f.id]=f);
   el.innerHTML=list.length?list.map(f=>`<div class="it"><div class="grow"><div class="nm">${esc(f.name)} <span class="mute xs">${esc(f.brand)}</span></div><div class="mute xs">${fmt(f.kcal)} kcal · P ${f1(f.p)} · K ${f1(f.c)} · F ${f1(f.f)} je 100 g</div></div><button data-act="offpick" data-v="${esc(f.id)}">+</button></div>`).join(''):'<p class="mute sm">Nichts gefunden. Versuch es mit Marke und Produkt, z. B. „Migros Skyr“.</p>'}
  catch(e){el.innerHTML='<p class="mute sm">Open Food Facts ist gerade nicht erreichbar.</p>'}}
 let offCache={};
@@ -523,7 +530,7 @@ const ACT={
  dprev:()=>{sel=addDays(sel,-1);render()},dnext:()=>{sel=addDays(sel,1);render()},
  water:v=>{const d=day(sel);d.water=Math.max(0,d.water+num(v));save('d-'+sel);render()},
  supp:v=>{const d=day(sel),o=D.settings.supp[v]||(D.settings.supp[v]={});let tk=(o.taken||[]).filter(x=>x!==sel);if(d.supps[v])delete d.supps[v];else{const n=new Date();d.supps[v]=pad(n.getHours())+':'+pad(n.getMinutes());tk.push(sel)}o.taken=tk.sort().slice(-40);save('d-'+sel);save('settings');render()},
- scan:()=>openScanner(),gal:()=>{stopCam();$('#galFile').click()},offs:()=>offSearch(),offpick:v=>{const f=offCache[v];if(!f)return;D.foods.items[f.id]=f;save('foods');amtSheet(f.id)},
+ scan:()=>openScanner(),gal:()=>{stopCam();$('#galFile').click()},offs:()=>offSearch(),retry:v=>lookup(v),newcode:v=>foodSheet(v),offpick:v=>{const f=offCache[v];if(!f)return;D.foods.items[f.id]=f;save('foods');amtSheet(f.id)},
  dismissImp:()=>{ls.set('impSeen',1);render()},
  newfood:()=>foodSheet(''),
  code:()=>lookup($('#codeIn').value),code2:()=>lookup($('#codeIn2').value),
