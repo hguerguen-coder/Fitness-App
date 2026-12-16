@@ -219,7 +219,7 @@ function prevL(k,depth){if(depth>20)return null;const t=today();for(let i=1;i<=2
  if(d>=t&&!s){const p=planAt(d);if(p!=='rest'&&p!=='flex')return dayFor(d,depth+1)}}return null}
 const MEALS=['Frühstück','Mittag','Abend','Snacks'];
 const REZ=[
-{id:'mshake',n:'Massenshake',cat:'sn',min:3,ing:[['hafer',60],['pmilch',300],['erdn',30],['banane',120],['whey',30]],st:['Haferflocken, Proteinmilch, Erdnussbutter, Banane und Whey in den Mixer.','30 Sek. mixen, bis die Haferflocken fein sind. Dein fester Shake: rund 740 kcal und 60 g Protein.']},
+{id:'mshake',n:'Massenshake',cat:'sn',min:3,ing:[['hafer',70],['pmilch',350],['erdn',30],['banane',120],['whey',30]],st:['Haferflocken, Proteinmilch, Erdnussbutter, Banane und Whey in den Mixer.','30 Sek. mixen, bis die Haferflocken fein sind. Dein fester Shake: rund 790 kcal und 66 g Protein.']},
 {id:'porr',n:'Mass-Porridge',cat:'fr',min:5,ing:[['hafer',100],['milch',300],['whey',30],['banane',120],['erdn',20]],st:['Haferflocken mit Milch 3 bis 4 Min. köcheln oder 2 Min. in die Mikrowelle.','Vom Herd nehmen, Whey einrühren (nicht mitkochen, sonst klumpt es).','Banane in Scheiben und Erdnussbutter oben drauf.']},
 {id:'ruehr',n:'Rührei mit Käse-Toast',cat:'fr',min:10,ing:[['ei',240],['brot',100],['gouda',30],['oliv',5]],st:['4 Eier verquirlen, salzen, in Öl bei mittlerer Hitze langsam stocken lassen.','Brot toasten, Käse drauf und kurz schmelzen lassen.']},
 {id:'quarkb',n:'Quark-Beeren-Bowl',cat:'sn',min:3,ing:[['quark',250],['beeren',150],['hafer',40],['honig',15]],st:['Quark mit einem Schuss Wasser cremig rühren.','TK-Beeren (aufgetaut), Haferflocken und Honig drüber.']},
