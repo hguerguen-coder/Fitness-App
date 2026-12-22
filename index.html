@@ -184,12 +184,12 @@ const WINS=[{id:'morgens',t:'Morgens',sub:'zum Frühstück',to:11},{id:'mittags'
 const PLAN={
 A:{t:'Tag A',sub:'Kraft Unterkörper & Drücken',warm:'5 Min. Rad oder Rudergerät locker, dann Hüftkreisen, Ausfallschritte mit Rotation, 10 Band-Pull-aparts, 2 lockere Sprünge.',ex:[
 {id:'a_box',n:'Box Jumps',s:4,r:'3',i:'Box auf Kniehöhe oder etwas höher, maximal explosiv',p:'90 Sek.',tip:'Weich landen, aufrecht runtersteigen statt runterspringen. Qualität vor Höhe.',c1:'cm'},
-{id:'a_hack',n:'Hack Squat (alternativ Beinpresse)',s:4,r:'6–8',i:'WiR 2',p:'2–3 Min.',tip:'Tief bis Oberschenkel mind. parallel, 2 Sek. ablassen, kraftvoll hoch. Knie zeigen über die Zehen.'},
+{id:'a_press',old:'a_hack',n:'Beinpresse',s:4,r:'6–8',i:'WiR 2',p:'2–3 Min.',tip:'2 Sek. tief ablassen, kraftvoll hoch. Unterer Rücken bleibt am Polster, Knie zeigen über die Zehen.'},
 {id:'a_khbank',n:'Bankdrücken mit Kurzhanteln',s:4,r:'6–8',i:'WiR 2',p:'2–3 Min.',tip:'Schulterblätter zusammen und runter, Füße fest am Boden. Hanteln tief bis auf Brusthöhe ablassen, Ellbogen ca. 45° vom Körper. Hanteln über die Knie in Position bringen.'},
 {id:'a_hip',n:'Hip Thrust (Langhantel)',s:3,r:'8–10',i:'WiR 2',p:'2 Min.',tip:'Oben 1 Sek. Gesäß anspannen, Kinn leicht zur Brust, Rippen unten lassen.'},
 {id:'a_klneut',n:'Klimmzüge neutraler Griff',s:4,r:'6–10',i:'Körpergewicht, ab 4 × 10 mit Zusatzgewicht',p:'90 Sek.',tip:'Ganz aushängen, Brust zur Stange, kontrolliert ablassen.'},
 {id:'a_seit',n:'Seitheben (Kurzhantel oder Kabel)',s:4,r:'12–15',i:'WiR 0–1',p:'60 Sek.',tip:'Leicht vorgebeugt, Ellbogen führen, nur bis Schulterhöhe. Kein Schwung.'},
-{id:'a_triz',n:'Trizepsdrücken am Kabel',s:3,r:'10–12',i:'WiR 0–1',p:'60–90 Sek.',tip:'Ellbogen bleiben am Körper, unten voll strecken. Dips machst du an Tag C.'}]},
+{id:'a_dips',old:'a_triz',n:'Dips ohne Zusatzgewicht',s:3,r:'8–12',i:'Körpergewicht, WiR 1, Zusatzgewicht erst ab 3 × 12 sauber',p:'60–90 Sek.',tip:'Nur bis Oberarm etwa parallel zum Boden, Schultern unten halten. Die schweren Dips machst du an Tag C.'}]},
 B:{t:'Tag B',sub:'Kraft Oberkörper & Hüfte',warm:'5 Min. locker Cardio, dann Cat-Cow, Hüftbeuger-Dehnung dynamisch, 10 Band-Pull-aparts, 2 Hängesätze à 20 Sek.',ex:[
 {id:'b_broad',n:'Broad Jumps (Weitsprung aus dem Stand)',s:4,r:'3',i:'Maximal weit, volle Erholung',p:'90 Sek.',tip:'Arme schwingen, stabil landen und Landung 1 Sek. halten.',c1:'cm'},
 {id:'b_trap',n:'Trap-Bar-Kreuzheben',s:4,r:'3–5',i:'WiR 2 (Woche 5: WiR 1)',p:'3 Min.',tip:'Rücken neutral, Brust raus, durch den Boden drücken. Jede Wdh. kurz absetzen.'},
@@ -202,14 +202,31 @@ C:{t:'Tag C',sub:'Masse & Athletik',warm:'5 Min. locker Cardio, Ausfallschritte,
 {id:'c_med',n:'Rotationswurf mit Medizinball an die Wand',s:3,r:'4 je Seite',i:'Ball 4–6 kg, maximal explosiv',p:'60 Sek.',tip:'Kraft kommt aus der Hüfte, nicht aus den Armen.'},
 {id:'c_bss',n:'Bulgarian Split Squats (Kurzhanteln)',s:3,r:'8–10 je Seite',i:'WiR 2',p:'90 Sek.',tip:'Vorderes Bein trägt das Gewicht, Oberkörper leicht nach vorne für mehr Gesäß.'},
 {id:'c_dips',n:'Dips mit Gewicht',s:4,r:'5–6',i:'WiR 2, ohne Gewicht, falls noch keine 8 sauberen Wdh.',p:'1 Min.',tip:'Wegen der kurzen Pause sinken die Wdh. in späteren Sätzen oft: Gewicht so wählen, dass du im letzten Satz noch 5 schaffst. Gewicht am Dip-Gürtel. Leicht nach vorne lehnen, nur bis Oberarm etwa parallel zum Boden. Schultern unten halten, nicht nach vorne kippen.'},
-{id:'c_lat',n:'Latzug (breit oder neutral)',s:4,r:'10–12',i:'WiR 1',p:'90 Sek.',tip:'Zur oberen Brust ziehen, oben voll strecken lassen.'},
-{id:'c_bb',n:'Beinbeuger-Maschine oder Nordic Curls',s:3,r:'8–10 (Nordic: 4–6)',i:'WiR 1',p:'90 Sek.',tip:'Langsam ablassen (3 Sek.). Nordic Curls nur, wenn du sie kontrolliert kannst.'},
+{id:'c_chin',old:'c_lat',n:'Chin-ups (Untergriff)',s:4,r:'6–10',i:'Körpergewicht, WiR 1, ab 4 × 10 mit Zusatzgewicht',p:'90 Sek.',tip:'Griff schulterbreit, Handflächen zu dir. Ganz aushängen, Kinn über die Stange, langsam ablassen.'},
+{id:'c_bstr',old:'c_bb',n:'Beinstrecker',s:3,r:'12–15',i:'WiR 1',p:'90 Sek.',tip:'Oben 1 Sek. anspannen, langsam ablassen.'},
 {id:'c_seit',n:'Seitheben (Supersatz mit Reverse Flys)',s:3,r:'12–15',i:'WiR 0–1',p:'60 Sek. nach beiden',tip:'Erst Seitheben, dann direkt Reverse Flys. Leichte Gewichte, saubere Technik.'},
 {id:'c_rev',n:'Reverse Flys (Supersatz)',s:3,r:'12–15',i:'WiR 0–1',p:'60 Sek. nach beiden',tip:'Direkt nach dem Seitheben, ohne Pause.'},
 {id:'c_farm',n:"Farmer's Walk",s:3,r:'30–40 m',i:'So schwer, dass die letzten Meter hart sind',p:'90 Sek.',tip:'Aufrecht, kurze schnelle Schritte, Schultern runter.',c2:'m'},
-{id:'c_sprint',n:'Finisher (optional): Sprints',s:6,r:'15 Sek.',i:'Vollgas auf Air Bike oder Rudergerät, 6–8 Runden',p:'45 Sek.',tip:'Weglassen, wenn du müde bist oder schlecht geschlafen hast.',c1:'Watt',c2:'Sek.'}]}};
-const VALID=['auto','flex','A','B','C','rest'];
-const nextL=x=>x==='A'?'B':x==='B'?'C':'A';
+{id:'c_sprint',n:'Finisher (optional): Sprints',s:6,r:'15 Sek.',i:'Vollgas auf Air Bike oder Rudergerät, 6–8 Runden',p:'45 Sek.',tip:'Weglassen, wenn du müde bist oder schlecht geschlafen hast.',c1:'Watt',c2:'Sek.'}]},
+D:{t:'Tag D',sub:'Masse Oberkörper, Arme & Waden',warm:'5 Min. locker Cardio, dann Schulterkreisen mit Band, 10 Band-Pull-aparts, 2 leichte Sätze Schrägbankdrücken.',ex:[
+{id:'d_schraeg',n:'Schrägbankdrücken (Kurzhanteln)',s:4,r:'8–12',i:'WiR 1–2',p:'2 Min.',tip:'Bank auf ca. 30°. Schulterblätter zusammen und runter, langsam bis auf Brusthöhe ablassen.'},
+{id:'d_rud',n:'Rudern am Kabel sitzend',s:3,r:'10–12',i:'WiR 1–2',p:'90 Sek.',tip:'Brust raus, Ellbogen nach hinten ziehen, 1 Sek. halten. Kein Schwung.'},
+{id:'d_bb',n:'Beinbeuger-Maschine',s:3,r:'8–10',i:'WiR 1',p:'90 Sek.',tip:'Langsam ablassen (3 Sek.). Hüfte bleibt fest auf dem Polster.'},
+{id:'d_wade',n:'Wadenheben stehend',s:4,r:'10–15',i:'WiR 0–1',p:'60 Sek.',tip:'Unten voll dehnen, oben 1 Sek. halten. Nicht federn.'},
+{id:'d_fly',n:'Cable Flys',s:3,r:'12–15',i:'WiR 0–1',p:'60 Sek.',tip:'Ellbogen leicht gebeugt lassen, Hände vor der Brust zusammenführen.'},
+{id:'d_curl',n:'Schrägbank-Curls (Supersatz mit Trizepsdrücken)',s:3,r:'10–12',i:'WiR 0–1',p:'60–90 Sek. nach beiden',tip:'Erst Curls, dann direkt Trizeps. Arme unten ganz strecken.'},
+{id:'d_triz',n:'Trizepsdrücken über Kopf am Kabel (Supersatz)',s:3,r:'10–12',i:'WiR 0–1',p:'60–90 Sek. nach beiden',tip:'Direkt nach den Curls, ohne Pause. Ellbogen ruhig halten.'},
+{id:'d_crunch',n:'Cable Crunches',s:3,r:'12–15',i:'WiR 1',p:'60 Sek.',tip:'Bauch einrollen, Hüfte bleibt ruhig. Nicht mit den Armen ziehen.'}]}};
+// Ersetzte Übungen: bleiben für bereits protokollierte Trainings erhalten
+const OLDEX=[
+{id:'a_hack',n:'Hack Squat (alternativ Beinpresse)',s:4,r:'6–8',i:'WiR 2',p:'2–3 Min.',tip:'Tief bis Oberschenkel mind. parallel, 2 Sek. ablassen, kraftvoll hoch. Knie zeigen über die Zehen.'},
+{id:'a_triz',n:'Trizepsdrücken am Kabel',s:3,r:'10–12',i:'WiR 0–1',p:'60–90 Sek.',tip:'Ellbogen bleiben am Körper, unten voll strecken. Dips machst du an Tag C.'},
+{id:'c_lat',n:'Latzug (breit oder neutral)',s:4,r:'10–12',i:'WiR 1',p:'90 Sek.',tip:'Zur oberen Brust ziehen, oben voll strecken lassen.'},
+{id:'c_bb',n:'Beinbeuger-Maschine oder Nordic Curls',s:3,r:'8–10 (Nordic: 4–6)',i:'WiR 1',p:'90 Sek.',tip:'Langsam ablassen (3 Sek.). Nordic Curls nur, wenn du sie kontrolliert kannst.'}];
+const VALID=['auto','flex','A','B','C','D','rest'];
+const nextL=x=>x==='A'?'B':x==='B'?'C':x==='C'?'D':'A';
+const logged=l=>!!l&&l.some(x=>x.kg!==''||x.r!==''||x.ok);
+const exFor=(P,log)=>P.ex.flatMap(e=>{const o=e.old&&logged(log?.[e.old])&&OLDEX.find(x=>x.id===e.old);return o?(logged(log[e.id])?[o,e]:[o]):[e]});
 const hasData=s=>Object.values(s.log||{}).some(l=>l.some(x=>x.kg!==''||x.r!==''||x.ok));
 const planAt=k=>{const p=D.settings.plan[wdOf(k)];return VALID.includes(p)?p:'auto'};
 function dayFor(k,depth=0){const s=D.training.sessions[k];if(s&&(PLAN[s.day]||s.day==='rest'))return s.day;const p=planAt(k);if(p!=='auto')return p;return nextL(prevL(k,depth))}
@@ -380,18 +397,19 @@ function rTrain(){
  const week=WD.map((n,i)=>{const d=addDays(mon,i),x=dayFor(d);return`<div class="${i===wd?'td':''}"><b>${n}</b>${x==='rest'?'Pause':x==='flex'?'optional':esc(x)}</div>`}).join('');
  let body='';
  if(!P)body=dId==='flex'?`<p>Optionaler Trainingstag. Trainierst du heute, ist <b>${PLAN[nextFor(k)].t}</b> dran.</p><button class="pri" style="width:100%" data-act="tday" data-v="${nextFor(k)}">Heute ${PLAN[nextFor(k)].t} trainieren</button><p class="mute xs">Pro Woche reicht einer der beiden optionalen Tage (Di oder Do).</p>`:'<p class="mute">Ruhetag laut Plan. Erholung baut Muskeln. Wenn du trotzdem trainierst, wähle oben einen Tag.</p>';
- else body=`<div class="note"><b>Aufwärmen (ca. 10 Min.):</b> ${esc(P.warm)}</div>`+P.ex.map(e=>{const key=e.id,log=ses?.log?.[key],last=lastLog(key,k),c1=e.c1||'kg',c2=e.c2||'Wdh';
+ else body=`<div class="note"><b>Aufwärmen (ca. 10 Min.):</b> ${esc(P.warm)}</div>`+exFor(P,ses?.log).map(e=>{const key=e.id,log=ses?.log?.[key],last=lastLog(key,k),c1=e.c1||'kg',c2=e.c2||'Wdh';
   const n=Math.max(e.s,log?log.length:0),rows=[];
   for(let i=0;i<n;i++){const s=log?.[i]||{kg:'',r:''},pv=last?.l[i];
    rows.push(`<span class="h">${i+1}</span><input inputmode="decimal" data-k="${key}" data-i="${i}" data-f="kg" value="${esc(s.kg)}" placeholder="${pv&&pv.kg!==''?esc(pv.kg):c1}" aria-label="Satz ${i+1} ${c1}"><input inputmode="decimal" data-k="${key}" data-i="${i}" data-f="r" value="${esc(s.r)}" placeholder="${pv&&pv.r!==''?esc(pv.r):c2}" aria-label="Satz ${i+1} ${c2}"><button class="box" style="${s.ok?'background:var(--ok);border-color:var(--ok)':''}" data-act="setok" data-v="${key}|${i}" aria-label="Satz ${i+1} erledigt">${s.ok?CHECK.replace('<svg','<svg style="opacity:1"'):CHECK}</button>`)}
-  const lastTxt=last?`Letztes Mal (${dLabel(last.k)}): `+last.l.filter(s=>s.kg!==''||s.r!=='').map(s=>`${esc(s.kg||'–')}×${esc(s.r||'–')}`).join(', '):'Noch kein Eintrag';
+  const setsTxt=l=>l.filter(s=>s.kg!==''||s.r!=='').map(s=>`${esc(s.kg||'–')}×${esc(s.r||'–')}`).join(', '),ol=!last&&e.old?lastLog(e.old,k):null;
+  const lastTxt=last?`Letztes Mal (${dLabel(last.k)}): `+setsTxt(last.l):'Noch kein Eintrag'+(ol?`. Vorher ${esc(OLDEX.find(x=>x.id===e.old).n)} (${dLabel(ol.k)}): ${setsTxt(ol.l)}`:'');
   return`<div class="ex"><h3>${esc(e.n)}</h3><div class="sm" style="margin-top:4px"><b>${e.s} × ${esc(e.r)}</b> · ${esc(e.i)} · Pause ${esc(e.p)}</div>
   <details><summary class="xs mute" style="min-height:32px">Technik &amp; Hinweise</summary><div class="sm" style="margin-bottom:6px">${esc(e.tip)}</div></details>
   <div class="mute xs">${lastTxt}</div>
   <div class="sets"><span class="h">#</span><span class="h">${c1}</span><span class="h">${c2}</span><span></span>${rows.join('')}</div>
   <div style="display:flex;gap:8px;margin-top:8px"><button class="sm" data-act="addset" data-v="${key}">+ Satz</button>${log&&log.length>e.s?`<button class="sm" data-act="delset" data-v="${key}">− Satz</button>`:''}</div></div>`}).join('');
  const done=ses?Object.values(ses.log||{}).flat().filter(s=>s.ok).length:0;
- const popt=v=>[['auto','Training (nächster Tag)'],['flex','Optional (je nachdem)'],['A','Immer Tag A'],['B','Immer Tag B'],['C','Immer Tag C'],['rest','Pause']].map(([id,t])=>`<option value="${id}" ${v===id?'selected':''}>${t}</option>`).join('');
+ const popt=v=>[['auto','Training (nächster Tag)'],['flex','Optional (je nachdem)'],['A','Immer Tag A'],['B','Immer Tag B'],['C','Immer Tag C'],['D','Immer Tag D'],['rest','Pause']].map(([id,t])=>`<option value="${id}" ${v===id?'selected':''}>${t}</option>`).join('');
  $('#v-training').innerHTML=`
  <div class="card"><div class="chips">${Object.entries(PLAN).map(([id,p])=>`<button class="${id===dId?'on':''}" data-act="tday" data-v="${id}">${p.t}</button>`).join('')}<button class="${dId==='rest'?'on':''}" data-act="tday" data-v="rest">Pause</button></div>
  <p class="mute xs" style="margin:8px 0 0">Die App schlägt den nächsten Tag nach deinem letzten Training vor. Tippe einen anderen Tag an, um zu tauschen.</p></div>
@@ -537,7 +555,7 @@ const onScan=async e=>{stopCam();const file=e.target.files[0];e.target.value='';
 
 /* ---------- Aktionen ---------- */
 const sess=()=>{const k=sel;if(!D.training.sessions[k]||!(PLAN[D.training.sessions[k].day]||D.training.sessions[k].day==='rest'))D.training.sessions[k]={day:dayFor(k),log:{}};return D.training.sessions[k]};
-function exSets(key){for(const p of Object.values(PLAN)){const e=p.ex.find(x=>x.id===key);if(e)return e.s}return 3}
+function exSets(key){for(const p of Object.values(PLAN)){const e=p.ex.find(x=>x.id===key);if(e)return e.s}return OLDEX.find(x=>x.id===key)?.s||3}
 const ACT={
  tab:v=>{location.hash=v},
  dprev:()=>{sel=addDays(sel,-1);render()},dnext:()=>{sel=addDays(sel,1);render()},
